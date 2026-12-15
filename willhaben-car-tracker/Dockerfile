@@ -1,9 +1,15 @@
-FROM tomcat:10.1-jdk17
+FROM maven:3.9-eclipse-temurin-17 AS build
 
 WORKDIR /app
 
-COPY target/willhaben-car-tracker.war /app/app.war
+COPY . .
 
-RUN mv app.war /usr/local/tomcat/webapps/ROOT.war
+RUN mvn -B clean package -DskipTests
+
+FROM tomcat:10.1-jdk17
+
+COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
+
+EXPOSE 8080
 
 CMD ["catalina.sh", "run"]

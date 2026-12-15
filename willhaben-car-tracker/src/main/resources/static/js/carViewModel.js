@@ -39,7 +39,7 @@ function CarListViewModel() {
         }
 
         try {
-            const response = await axios.get('http://localhost:8080/api/cars');
+            const response = await axios.get(/api/cars');
             cachedCars = response.data; 
             self.cars(cachedCars.map(item => new CarViewModel(item)));
             self.maxRetries(0);
@@ -61,7 +61,7 @@ function CarListViewModel() {
 
     self.checkIfCarAdded = async function() {
         try {
-            const response = await axios.get('http://localhost:8080/api/cars/isCarAdded');
+            const response = await axios.get('/api/cars/isCarAdded');
             if (response.data === true) {
                 emitAlertSound();
             }
